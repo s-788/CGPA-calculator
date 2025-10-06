@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGPA Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      width: 400px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    h2 {
+      color: #222;
+      margin-bottom: 20px;
+    }
+
+    .subject {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    input, select {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 100%;
+      font-size: 15px;
+      outline: none;
+    }
+
+    button {
+      background: #0072ff;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056cc;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎓 CGPA Calculator</h2>
+
+    <div id="subjects">
+      <div class="subject">
+        <input type="number" placeholder="Credits" class="credit" min="1" />
+        <select class="grade">
+          <option value="10">O (10)</option>
+          <option value="9">A+ (9)</option>
+          <option value="8">A (8)</option>
+          <option value="7">B+ (7)</option>
+          <option value="6">B (6)</option>
+          <option value="5">C (5)</option>
+          <option value="0">U (0 - Fail)</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="addSubject()">➕ Add Subject</button>
+    <button onclick="calculateCGPA()">📊 Calculate CGPA</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    // Add new subject input row
+    function addSubject() {
+      const subjectsDiv = document.getElementById("subjects");
+      const div = document.createElement("div");
+      div.className = "subject";
+      div.innerHTML = `
+        <input type="number" placeholder="Credits" class="credit" min="1" />
+        <select class="grade">
+          <option value="10">O (10)</option>
+          <option value="9">A+ (9)</option>
+          <option value="8">A (8)</option>
+          <option value="7">B+ (7)</option>
+          <option value="6">B (6)</option>
+          <option value="5">C (5)</option>
+          <option value="0">U (0 - Fail)</option>
+        </select>
+      `;
+      subjectsDiv.appendChild(div);
+    }
+
+    // Calculate CGPA
+    function calculateCGPA() {
+      const credits = document.querySelectorAll(".credit");
+      const grades = document.querySelectorAll(".grade");
+      const result = document.getElementById("result");
+
+      let totalCredits = 0;
+      let totalPoints = 0;
+
+      for (let i = 0; i < credits.length; i++) {
+        const c = parseFloat(credits[i].value);
+        const g = parseFloat(grades[i].value);
+
+        if (isNaN(c) || c <= 0) {
+          result.innerHTML = "⚠️ Please enter valid credits for all subjects.";
+          return;
+        }
+
+        totalCredits += c;
+        totalPoints += c * g;
+      }
+
+      if (totalCredits === 0) {
+        result.innerHTML = "⚠️ Please enter valid data.";
+        return;
+      }
+
+      const cgpa = (totalPoints / totalCredits).toFixed(2);
+      const percentage = (cgpa * 9.5).toFixed(2); // Standard conversion
+
+      result.innerHTML = `
+        🎯 <b>CGPA:</b> ${cgpa}<br>
+        📘 <b>Percentage:</b> ${percentage}%
+      `;
+    }
+  </script>
+</body>
+</html>
